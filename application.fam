@@ -1,0 +1,13 @@
+App(
+    appid="bug_finder",
+    name="Bug Finder",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="bug_finder_app",
+    stack_size=4 * 1024,
+    fap_category="Tools",
+    fap_version=(1, 0),
+    fap_icon="bug_finder_10px.png",
+    fap_description="Counter-surveillance scanner. Sweeps Sub-GHz RF, BLE, NFC, IR and Wi-Fi for hidden bugs and cameras.",
+    fap_author="Joshua Kyle",
+    fap_weburl="https://github.com/VillainBoutique-com/bug-finder",
+)
