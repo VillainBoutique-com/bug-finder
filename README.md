@@ -1,8 +1,12 @@
 # 🐛 Bug Finder — Flipper Zero Counter-Surveillance App
 
 A Technical Surveillance Countermeasures (TSCM) scanner app for the Flipper Zero.
-Sweep all on-device radios and sensors for active communication signals from
-hidden bugs, cameras, and listening devices.
+Checks Sub-GHz radio, NFC and infrared for signals that may come from hidden
+transmitters.
+
+> **Bluetooth scanning does not work yet.** The screen and matching logic exist, but
+> the app never receives Bluetooth advertisements, so the BLE list stays empty.
+> An empty list does **not** mean no Bluetooth devices are nearby.
 
 ---
 
@@ -11,10 +15,10 @@ hidden bugs, cameras, and listening devices.
 | Scan Mode | Sensor | Target Devices |
 |---|---|---|
 | **RF Sweep** | Sub-GHz CC1101 radio | RF bugs, wireless mics, 433/868/915 MHz transmitters, GSM bugs |
-| **BLE Scan** | Bluetooth LE | BLE cameras (Wyze, Blink), Bluetooth audio bugs, unknown nearby devices |
+| **BLE Scan** | Bluetooth LE | **Not working yet:** no devices are received |
 | **NFC/RFID** | 13.56 MHz NFC | NFC-tagged surveillance hardware, proximity trackers |
-| **IR Scan** | Infrared RX | Night-vision camera IR LEDs (in dark rooms) |
-| **Full Sweep** | All of the above | Everything simultaneously with a unified hit log |
+| **IR Scan** | Infrared RX | Pulsed infrared sources. Steady night-vision LEDs may not register |
+| **Full Sweep** | RF, NFC and IR | Combined sweep with a unified hit log |
 
 > **Note:** Wi-Fi scanning (ESP32 Dev Board) is supported as a future extension.
 > The app will display a "Wi-Fi module not found" notice if the board is absent.
@@ -93,7 +97,7 @@ Bug Finder/
 ├── bug_finder.h         # Shared state, enums, structs
 ├── bug_finder.c         # Main entry point, event loop, callbacks
 ├── rf_scanner.h/.c      # Sub-GHz frequency sweep (CC1101)
-├── ble_scanner.h/.c     # Bluetooth LE advertisement scanner
+├── ble_scanner.h/.c     # Bluetooth LE scanner (unfinished: no receive hook)
 ├── nfc_scanner.h/.c     # NFC/RFID polling (13.56 MHz + 125 kHz)
 ├── ir_scanner.h/.c      # Infrared burst detection
 ├── views.h/.c           # All OLED canvas rendering
@@ -121,7 +125,7 @@ The **default alert threshold is −85 dBm**. Adjust with ← / → in RF Sweep 
 
 - **RF bugs in burst mode** (transmit only periodically to avoid detection) may be missed during a short sweep. Run the scan for at least 2–3 minutes.
 - **IR scanning works best in a dark room** — ambient light drowns out IR LED pulses.
-- **BLE cameras** must be in pairing/advertising mode to appear in the scan. Factory-reset cameras broadcast more aggressively.
+- **BLE scanning is unfinished.** Use a phone Bluetooth scanner app for BLE devices.
 - This app is a **detection aid**, not a certified TSCM instrument. For critical security sweeps, use professional equipment in addition to this app.
 
 ---
